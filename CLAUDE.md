@@ -82,6 +82,11 @@ in the game (and would need a host update policy on `cards`).
 - Database changes go in a **new** migration file in `supabase/migrations/`
   named `YYYYMMDDHHMMSS_short_description.sql`. Never edit a migration that
   has already been applied.
+  Merging to `main` applies new migrations to the live database automatically
+  (`.github/workflows/migrate.yml`), so never run schema SQL by hand in the
+  Supabase dashboard. Write migrations so they are safe if they fail halfway
+  (each file runs in one transaction). If a run fails, fix it with a new
+  migration in a new PR; retry from the Actions tab with "Run workflow".
 - Keep RLS on for every new table, with policies written in the same migration.
 - Keep PRs small and focused on one feature.
 
