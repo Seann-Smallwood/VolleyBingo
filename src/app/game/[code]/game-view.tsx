@@ -211,7 +211,7 @@ function BingoCard({ card, onToggle }: { card: Card; onToggle: (i: number) => vo
     <div className="grid w-full grid-cols-5 gap-1.5">
       {card.squares.map((square, i) => {
         const marked = card.marks[i];
-        const free = square === FREE_SQUARE;
+        const free = i === 12; // the middle square is always the free space
         return (
           <button
             key={i}
@@ -226,7 +226,7 @@ function BingoCard({ card, onToggle }: { card: Card; onToggle: (i: number) => vo
                 : "border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100",
             ].join(" ")}
           >
-            {free ? "🏐 FREE" : square}
+            {free ? FREE_SQUARE : square}
           </button>
         );
       })}
