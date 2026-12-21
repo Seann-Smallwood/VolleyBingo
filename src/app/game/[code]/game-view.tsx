@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { joinGame, savedName } from "@/lib/game";
-import { hasBingo, winningLines } from "@/lib/bingo";
+import { bestLine, hasBingo, winningLines } from "@/lib/bingo";
 import { FREE_SQUARE } from "@/lib/squares";
 
 type Card = {
@@ -192,7 +192,9 @@ export function GameView() {
                 )}
               </span>
               <span className="text-sm text-zinc-500">
-                {c.bingo_at ? "🎉 Bingo" : `${c.marks.filter(Boolean).length - 1} marked`}
+                {c.bingo_at
+                  ? "🎉 Bingo"
+                  : `${c.marks.filter(Boolean).length - 1} marked · best line ${bestLine(c.marks)}/5`}
               </span>
             </li>
           ))}

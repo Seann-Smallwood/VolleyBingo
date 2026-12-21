@@ -17,3 +17,8 @@ export function winningLines(marks: boolean[]): number[][] {
 export function hasBingo(marks: boolean[]): boolean {
   return winningLines(marks).length > 0;
 }
+
+/** Most marked squares in any one row, column or diagonal (0-5). */
+export function bestLine(marks: boolean[]): number {
+  return Math.max(...LINES.map((line) => line.filter((i) => marks[i]).length));
+}
