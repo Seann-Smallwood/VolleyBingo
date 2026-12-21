@@ -220,7 +220,7 @@ function BingoCard({ card, onToggle }: { card: Card; onToggle: (i: number) => vo
             onClick={() => onToggle(i)}
             aria-pressed={marked}
             className={[
-              "flex aspect-square items-center justify-center rounded-lg border p-1 text-center text-xs leading-tight font-medium break-words hyphens-auto sm:text-base",
+              "flex aspect-square items-center justify-center rounded-lg border p-1 text-center text-xs leading-tight font-bold break-words hyphens-auto sm:text-base",
               marked
                 ? winning.has(i)
                   ? "border-orange-600 bg-orange-500 text-white"
