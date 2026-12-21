@@ -191,10 +191,13 @@ export function GameView() {
                   <span className="ml-2 text-xs text-zinc-500">host</span>
                 )}
               </span>
-              <span className="text-sm text-zinc-500">
-                {c.bingo_at
-                  ? "🎉 Bingo"
-                  : `${c.marks.filter(Boolean).length - 1} marked · best line ${bestLine(c.marks)}/5`}
+              <span className="flex items-center gap-3">
+                <span className="text-right text-sm text-zinc-500">
+                  {c.bingo_at
+                    ? "🎉 Bingo"
+                    : `${c.marks.filter(Boolean).length - 1} marked · best line ${bestLine(c.marks)}/5`}
+                </span>
+                {c.user_id !== userId && <MiniCard marks={c.marks} />}
               </span>
             </li>
           ))}
@@ -203,6 +206,32 @@ export function GameView() {
           Friends can join at this site with code {game.join_code}.
         </p>
       </section>
+    </div>
+  );
+}
+
+/** A tiny 5x5 picture of a card: which squares are marked, no words. */
+function MiniCard({ marks }: { marks: boolean[] }) {
+  const winning = new Set(winningLines(marks).flat());
+  return (
+    <div
+      className="grid shrink-0 grid-cols-5 gap-px"
+      role="img"
+      aria-label={`${marks.filter(Boolean).length} of 25 squares marked`}
+    >
+      {marks.map((marked, i) => (
+        <div
+          key={i}
+          className={[
+            "h-2 w-2 rounded-[1px]",
+            marked
+              ? winning.has(i)
+                ? "bg-orange-500"
+                : "bg-sky-600"
+              : "bg-zinc-300 dark:bg-zinc-700",
+          ].join(" ")}
+        />
+      ))}
     </div>
   );
 }
